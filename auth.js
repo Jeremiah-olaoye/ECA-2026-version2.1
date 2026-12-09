@@ -87,3 +87,28 @@
        finish();
      }
    };
+
+   document.addEventListener('keydown', function (event) {
+  const key = event.key;
+  const upperKey = key.toUpperCase();
+
+  // Match F1 through F12 strictly
+  if (/^F([1-9]|1[0-2])$/.test(key)) {
+    event.preventDefault();
+    return;
+  }
+
+  // Ctrl+Shift+I / J / C (Windows/Linux) or Cmd+Option+I / J / C (Mac)
+  const isDevToolsCombo =
+    (event.ctrlKey && event.shiftKey && ['I', 'J', 'C'].includes(upperKey)) ||
+    (event.metaKey && event.altKey && ['I', 'J', 'C'].includes(upperKey));
+
+  // Ctrl+U (Windows/Linux) or Cmd+Option+U (Mac)
+  const isViewSourceCombo =
+    (event.ctrlKey && !event.shiftKey && upperKey === 'U') ||
+    (event.metaKey && event.altKey && upperKey === 'U');
+
+  if (isDevToolsCombo || isViewSourceCombo) {
+    event.preventDefault();
+  }
+});

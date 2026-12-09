@@ -113,6 +113,7 @@
   </div>
 </div>
 
+
 <!-- RIGHT FORM -->
 <div class="right">
   <button class="tbtn" id="themeBtn" title="Toggle theme"><i class="fas fa-moon" id="themeIcon"></i></button>
@@ -123,6 +124,7 @@
       <i class="fas fa-spinner fa-spin"></i>
       Checking your sign-in...
     </div>
+    
 
     <!-- 1. SIGN IN -->
     <div id="viewLogin" class="view" style="display:none">
@@ -183,6 +185,7 @@
       </button>
       <p class="back-row"><button class="lnkbtn" id="linkBack" type="button"><i class="fas fa-arrow-left"></i> Back to sign in</button></p>
     </div>
+    
 
     <!-- 3. CHOOSE A NEW PASSWORD (opened from the email link) -->
     <div id="viewReset" class="view" style="display:none">
@@ -491,6 +494,31 @@ $('newPwd').addEventListener('input', function(){
   if(sess){ try{ await db.auth.signOut(); }catch(x){} }   /* timed out: ask for the password again */
   showView('viewLogin');
 })();
+
+document.addEventListener('keydown', function (event) {
+  const key = event.key;
+  const upperKey = key.toUpperCase();
+
+  // Match F1 through F12 strictly
+  if (/^F([1-9]|1[0-2])$/.test(key)) {
+    event.preventDefault();
+    return;
+  }
+
+  // Ctrl+Shift+I / J / C (Windows/Linux) or Cmd+Option+I / J / C (Mac)
+  const isDevToolsCombo =
+    (event.ctrlKey && event.shiftKey && ['I', 'J', 'C'].includes(upperKey)) ||
+    (event.metaKey && event.altKey && ['I', 'J', 'C'].includes(upperKey));
+
+  // Ctrl+U (Windows/Linux) or Cmd+Option+U (Mac)
+  const isViewSourceCombo =
+    (event.ctrlKey && !event.shiftKey && upperKey === 'U') ||
+    (event.metaKey && event.altKey && upperKey === 'U');
+
+  if (isDevToolsCombo || isViewSourceCombo) {
+    event.preventDefault();
+  }
+});
 </script>
 </body>
 </html>

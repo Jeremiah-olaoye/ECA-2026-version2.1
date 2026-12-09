@@ -16,32 +16,75 @@
   };
   
   var NIGERIAN_SUBJECTS = {
-    SS: ['English Language','Mathematics','Biology','Chemistry','Physics',
+    SS: [
+      'English Language','Mathematics','Biology','Chemistry','Physics',
       'Agricultural Science','Economics','Government','Literature in English',
       'Civic Education','Geography','Further Mathematics','Commerce',
       'Financial Accounting','Computer Studies','Christian Religious Studies',
-      'Islamic Religious Studies','Physical & Health Education'],
-    JSS: ['English Language','Mathematics','Basic Science','Basic Technology',
-      'Social Studies','Civic Education','Christian Religious Studies',
-      'Islamic Religious Studies','Physical & Health Education','Computer Studies',
-      'Agricultural Science','Home Economics','Business Studies','French Language',
-      'Fine Arts & Craft','Music','Cultural & Creative Arts'],
-    PRIMARY: ['English Comprehension','English Vocabulary','Social Studies',
-      'Agricultural Science','Quantitative Reasoning','Verbal Reasoning',
-      'Computer Studies','Home Economics','Physical & Health Education',
-      'Civic Education','English Composition','English Grammar',
-      'English Dictation / Spelling','Mathematics','Basic Science',
-      'Literature in English','Creative & Cultural Art','Religious Studies',
-      'Hand Writing','Crafts']
+      'Islamic Religious Studies','Technical Drawing',
+      'Solar Installation','Hausa Language','Physical & Health Education','Fine Arts','Digital Technologies'
+    ],
+    JSS: [
+      'Grammar & Comprehension',
+      'Vocabulary & Spelling',
+      'English',
+      'ORAL/Composition',
+      'MATHEMATICS',
+      'C.C.P.',
+      'CCA',
+      'Social Studies & Citizenship',
+      'Basic Science',
+      'Digital Literacy',
+      'Fashion and garment',
+      'Physical & Health Educ. (PHE)',
+      'Religion',
+      'AGRICULTURE',
+      'Computer Hardware',
+      'literature',
+      'History',
+      'BUSINESS STUDIES',
+    ],
+    PRIMARY: [
+      'English: Grammar & Comprehension',
+      'English: Vocabulary & Spelling',
+      'English: Composition',
+      'C.C.P. (Craft Creative Practice)',
+      'CCA',
+      'Social Studies and Citizenship',
+      'Basic Science',
+      'Digital Literacy',
+      'Pre-vocational Studies',
+      'Physical and Health Education (PHE)',
+      'Religion',
+      'Q.R. (Quantitative Reasoning)',
+      'Handwriting',
+      'Verbal Reasoning',
+      'History',
+      'Mathematics',
+    ],
+      NUR: ['Number Work','Letter Work','Social Studies','Science Activities','Health Habit','Computer','Hand Writing','Shapes','Colouring','Phonics','Rhymes','Creative Art','Handcraft']
+
   };
   
-  function getLevel(cls){
-    if(!cls) return 'SS';
-    var c = cls.toUpperCase();
-    if(c.indexOf('BASIC')>-1||c.indexOf('PRIMARY')>-1) return 'PRIMARY';
-    if(c.indexOf('JSS')>-1) return 'JSS';
-    return 'SS';
-  }
+ 
+function getLevel(cls) {
+  if (!cls) return 'SS';
+
+  var c = cls.toUpperCase();
+
+  // Recognise Nursery classes
+  if (c.indexOf('NUR') > -1) return 'NUR';
+
+  // Recognise Primary classes
+  if (c.indexOf('BASIC') > -1 || c.indexOf('PRIMARY') > -1) return 'PRIMARY';
+
+  // Recognise Junior Secondary
+  if (c.indexOf('JSS') > -1) return 'JSS';
+
+  return 'SS';
+}
+
+  
   
   /* ── Toast ───────────────────────────────────────────────────────── */
   function toast(msg, isErr){
@@ -816,3 +859,28 @@
       ? '<i class="fas fa-eye-slash"></i> Hide Cards'
       : '<i class="fas fa-eye"></i> Show Cards';
   }
+
+  document.addEventListener('keydown', function (event) {
+  const key = event.key;
+  const upperKey = key.toUpperCase();
+
+  // Match F1 through F12 strictly
+  if (/^F([1-9]|1[0-2])$/.test(key)) {
+    event.preventDefault();
+    return;
+  }
+
+  // Ctrl+Shift+I / J / C (Windows/Linux) or Cmd+Option+I / J / C (Mac)
+  const isDevToolsCombo =
+    (event.ctrlKey && event.shiftKey && ['I', 'J', 'C'].includes(upperKey)) ||
+    (event.metaKey && event.altKey && ['I', 'J', 'C'].includes(upperKey));
+
+  // Ctrl+U (Windows/Linux) or Cmd+Option+U (Mac)
+  const isViewSourceCombo =
+    (event.ctrlKey && !event.shiftKey && upperKey === 'U') ||
+    (event.metaKey && event.altKey && upperKey === 'U');
+
+  if (isDevToolsCombo || isViewSourceCombo) {
+    event.preventDefault();
+  }
+});

@@ -634,18 +634,3 @@ document.getElementById('newPwd').addEventListener('input',function(){
 
 
 
-// Disable Function Keys (F1-F12) and DevTools Shortcuts (Ctrl+Shift+I, etc.)
-document.addEventListener('keydown', function(event) {
-  // Check if the key starts with 'F' followed by numbers (F1 to F12)
-  if (event.key.startsWith('F') && !isNaN(event.key.substring(1))) {
-      event.preventDefault();
-  }
-  
-  // Prevent common inspection shortcuts (Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U)
-  if (event.ctrlKey && event.shiftKey && (event.key === 'I' || event.key === 'J' || event.key === 'C')) {
-      event.preventDefault();
-  }
-  if (event.ctrlKey && event.key === 'u') {
-      event.preventDefault();
-  }
-});

@@ -646,22 +646,45 @@
       'Igbo Language','Hausa Language','Physical & Health Education','Fine Arts'
     ],
     JSS: [
-      'English Language','Mathematics','Basic Science','Basic Technology',
-      'Social Studies','Civic Education','Christian Religious Studies',
-      'Islamic Religious Studies','Physical & Health Education','Computer Studies',
-      'Agricultural Science','Home Economics','Business Studies',
-      'French Language','Yoruba Language','Igbo Language','Hausa Language',
-      'Fine Arts & Craft','Music','Cultural & Creative Arts'
+      'Grammar & Comprehension',
+      'Vocabulary & Spelling',
+      'English',
+      'ORAL/Composition',
+      'MATHEMATICS',
+      'C.C.P.',
+      'CCA',
+      'Social Studies & Citizenship',
+      'Basic Science',
+      'Digital Literacy',
+      'Fashion and garment',
+      'Physical & Health Educ. (PHE)',
+      'Religion',
+      'AGRICULTURE',
+      'Computer Hardware',
+      'literature',
+      'History',
+      'BUSINESS STUDIES',
     ],
     PRIMARY: [
-      'English Comprehension','English Vocabulary','Social Studies',
-      'Agricultural Science','Quantitative Reasoning','Verbal Reasoning',
-      'Computer Studies','Home Economics','Physical & Health Education',
-      'Civic Education','English Composition','English Grammar',
-      'English Dictation / Spelling','Mathematics','Basic Science',
-      'Literature in English','Creative & Cultural Art','Religious Studies',
-      'Hand Writing','Crafts'
-    ]
+      'English: Grammar & Comprehension',
+      'English: Vocabulary & Spelling',
+      'English: Composition',
+      'C.C.P. (Craft Creative Practice)',
+      'CCA',
+      'Social Studies and Citizenship',
+      'Basic Science',
+      'Digital Literacy',
+      'Pre-vocational Studies',
+      'Physical and Health Education (PHE)',
+      'Religion',
+      'Q.R. (Quantitative Reasoning)',
+      'Handwriting',
+      'Verbal Reasoning',
+      'History',
+      'Mathematics',
+  
+    ],
+    NUR: ['Number Work','Letter Work','Social Studies','Science Activities','Health Habit','Computer','Hand Writing','Shapes','Colouring','Phonics','Rhymes','Creative Art','Handcraft']
   };
   
   var RC_DEFAULTS = { SS:10, JSS:10, PRIMARY:15 };
@@ -2836,3 +2859,28 @@
       await new Promise(function(r){ setTimeout(r, 500); });
     }
   }
+
+ document.addEventListener('keydown', function (event) {
+  const key = event.key;
+  const upperKey = key.toUpperCase();
+
+  // Match F1 through F12 strictly
+  if (/^F([1-9]|1[0-2])$/.test(key)) {
+    event.preventDefault();
+    return;
+  }
+
+  // Ctrl+Shift+I / J / C (Windows/Linux) or Cmd+Option+I / J / C (Mac)
+  const isDevToolsCombo =
+    (event.ctrlKey && event.shiftKey && ['I', 'J', 'C'].includes(upperKey)) ||
+    (event.metaKey && event.altKey && ['I', 'J', 'C'].includes(upperKey));
+
+  // Ctrl+U (Windows/Linux) or Cmd+Option+U (Mac)
+  const isViewSourceCombo =
+    (event.ctrlKey && !event.shiftKey && upperKey === 'U') ||
+    (event.metaKey && event.altKey && upperKey === 'U');
+
+  if (isDevToolsCombo || isViewSourceCombo) {
+    event.preventDefault();
+  }
+});
