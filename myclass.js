@@ -636,7 +636,8 @@ function getLevel(cls) {
           /* School header */
           '<div class="rc-school-header">',
             '<div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">',
-              '<div style="width:60px;height:60px;border-radius:50%;background:#1E3A5F;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Poppins,sans-serif;font-size:.9rem;font-weight:800;flex-shrink:0;">ECA</div>',
+'<img src="white logo.jpeg" alt="Emirate Classic Academy Logo" style="width:60px;height:60px;object-fit:contain;flex-shrink:0;">',
+
               '<div>',
                 '<h2 class="rc-school-header" style="border:none;padding:0;margin:0;">EMIRATE CLASSIC ACADEMY LTD</h2>',
                 '<p>Gbaganu off Bida Road</p>',
