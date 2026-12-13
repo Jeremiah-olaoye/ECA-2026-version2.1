@@ -22,7 +22,7 @@
       'Civic Education','Geography','Further Mathematics','Commerce',
       'Financial Accounting','Computer Studies','Christian Religious Studies',
       'Islamic Religious Studies','Technical Drawing',
-      'Solar Installation','Hausa Language','Physical & Health Education','Fine Arts','Digital Technologies'
+      'Solar Installation','Hausa Language','Physical & Health Education','Fine Arts','Digital Technologies','citizenship and heritage',
     ],
     JSS: [
       'Grammar & Comprehension',
