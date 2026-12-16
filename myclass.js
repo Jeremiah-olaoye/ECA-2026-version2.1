@@ -19,10 +19,9 @@
     SS: [
       'English Language','Mathematics','Biology','Chemistry','Physics',
       'Agricultural Science','Economics','Government','Literature in English',
-      'Civic Education','Geography','Further Mathematics','Commerce',
-      'Financial Accounting','Computer Studies','Christian Religious Studies',
-      'Islamic Religious Studies','Technical Drawing',
-      'Solar Installation','Hausa Language','Physical & Health Education','Fine Arts','Digital Technologies','citizenship and heritage',
+      'Geography',
+      'Technical Drawing',
+      'Solar Installation','Digital Technologies','citizenship and heritage','Oral','Spelling'
     ],
     JSS: [
       'Grammar',
