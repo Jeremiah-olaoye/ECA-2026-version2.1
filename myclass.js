@@ -21,7 +21,7 @@
       'Agricultural Science','Economics','Government','Literature in English',
       'Geography',
       'Technical Drawing',
-      'Solar Installation','Digital Technologies','citizenship and heritage','Oral','Spelling'
+      'Solar Installation','Digital Technologies','citizenship and heritage','Oral','Spelling','C.C.P'
     ],
     JSS: [
       'Grammar',
