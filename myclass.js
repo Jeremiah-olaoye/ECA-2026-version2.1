@@ -48,6 +48,7 @@
     ],
     PRIMARY: [
       'English',
+      'Phonics',
       'Grammar',
       'Comprehension',
       'Vocabulary',
